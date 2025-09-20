@@ -157,8 +157,9 @@ RSpec.configure do |config|
     Array(server_pids).each do |pid|
       begin
         Process.kill('KILL', pid) if pid
-      rescue
-        # ignore
+      rescue => e
+        # Log the error but continue cleanup
+        warn "[server_teardown] kill failed for PID #{pid}: #{e.class}: #{e.message}"
       end
     end
   end

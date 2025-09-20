@@ -98,7 +98,7 @@ beef.mitb = {
     /** Hooks anchors and prevents them from linking away */
     poisonAnchor:function (e) {
         try {
-            e.preventDefault;
+            e.preventDefault();
             if (beef.mitb.fetch(e.currentTarget, document.getElementsByTagName("html")[0])) {
                 var title = "";
                 if (document.getElementsByTagName("title").length == 0) {
@@ -150,7 +150,7 @@ beef.mitb = {
                 query = query.slice(0, -1);
             }
 
-            e.preventdefault;
+            e.preventDefault();
             beef.mitb.fetchForm(form.action, query, document.getElementsByTagName("html")[0]);
             history.pushState({ Be:"EF" }, "", form.action);
             return false;
